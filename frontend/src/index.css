@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0a0e27;
+  --color-navy-800: #111638;
+  --color-navy-700: #1a2049;
+  --color-purple-500: #8b5cf6;
+  --color-purple-400: #a78bfa;
+  --color-purple-300: #c4b5fd;
+  --color-purple-600: #7c3aed;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* Dark theme (default) */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, #1a1040 50%, var(--color-navy-800) 100%);
+  min-height: 100vh;
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light theme */
+[data-theme="light"] body {
+  background: linear-gradient(135deg, #f0f0ff 0%, #e8e0f0 50%, #f5f3ff 100%);
+  color: #1a1a2e;
+}
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(139, 92, 246, 0.15);
+}
+
+[data-theme="light"] .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .glow {
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1), 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: var(--color-glass-hover);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-purple-400), #ec4899, var(--color-purple-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15), 0 0 60px rgba(139, 92, 246, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 3px;
+}
